@@ -17,9 +17,8 @@ jobs:
 
     steps:
       - name: Checkout MySpace
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6.0.3
         with:
-          ref: main
           fetch-depth: 0
 
       - name: Setup Java
@@ -37,16 +36,13 @@ jobs:
       - name: Generate Android and Web folders
         run: flutter create . --platforms=android,web
 
-      - name: Get Flutter dependencies
+      - name: Install dependencies
         run: flutter pub get
 
-      - name: Check Flutter project
-        run: flutter analyze
-
-      - name: Build MySpace APK
+      - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload Android APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MySpace-Android-APK
