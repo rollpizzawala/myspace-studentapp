@@ -7,13 +7,20 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
+      - name: Checkout MySpace
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -27,14 +34,22 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Get dependencies
+      - name: Generate Android and Web folders
+        run: flutter create . --platforms=android,web
+
+      - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Build Android APK
+      - name: Check Flutter project
+        run: flutter analyze
+
+      - name: Build MySpace APK
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: MySpace-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
